@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compsy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>Compsy</h1>
+    <div>
+      <button class="add-note-btn" id="addNoteBtn" onclick="openNoteDialog()">+ Add Note</button>
+      <button class="add-todo-btn" id="addTodoBtn" onclick="openTodoDialog()">+ Add To-Do</button>
+      <button id="themeToggleBtn" class="theme-toggle-btn">🌙</button>
+    </div>
+  </header>
+
+  <nav class="tab-navigation">
+    <button class="tab-btn active" data-tab="notes" onclick="switchTab('notes')">Notes</button>
+    <button class="tab-btn" data-tab="todos" onclick="switchTab('todos')">To-Dos</button>
+  </nav>
+
+  <main id="notesContainer" class="notes-grid">
+    <!-- Notes content -->
+  </main>
+
+  <main id="todosContainer" class="todos-grid" style="display: none;">
+    <!-- To-dos content -->
+  </main>
+
+  <!-- Note Dialog -->
+  <dialog id="noteDialog">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="dialogTitle">Add New Note</h2>
+        <button class="close-btn" onclick="closeNoteDialog()">x</button>
+      </div>
+
+      <form id="noteForm">
+        <div class="form-group">
+          <label for="noteTitle" class="form-label">Title</label>
+          <input type="text" id="noteTitle" class="form-input" placeholder="Enter note title..." required>
+        </div>
+        
+        <div class="form-group">
+          <label for="noteContent" class="form-label">Content</label>
+          <textarea id="noteContent" class="form-textarea" placeholder="Write your note here..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="noteImage" class="form-label">Image (Optional)</label>
+          <div class="image-upload-container">
+            <input type="file" id="noteImage" class="form-input file-input" accept="image/*" onchange="previewImage(this)">
+            <div class="image-preview" id="imagePreview">
+              <div class="image-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                </svg>
+                <span>Click to add image</span>
+              </div>
+            </div>
+            <button type="button" class="remove-image-btn" id="removeImageBtn" onclick="removeImage()" style="display: none;">
+              Remove Image
+            </button>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="cancel-btn" onclick="closeNoteDialog()">Cancel</button>
+          <button type="submit" class="save-btn">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- To-Do Dialog -->
+  <dialog id="todoDialog">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="todoDialogTitle">Add New To-Do</h2>
+        <button class="close-btn" onclick="closeTodoDialog()">x</button>
+      </div>
+
+      <form id="todoForm">
+        <div class="form-group">
+          <label for="todoTitle" class="form-label">Title</label>
+          <input type="text" id="todoTitle" class="form-input" placeholder="Enter to-do title..." required>
+        </div>
+        
+        <div class="form-group">
+          <label for="todoDescription" class="form-label">Description (Optional)</label>
+          <textarea id="todoDescription" class="form-textarea" placeholder="Add description..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="todoPriority" class="form-label">Priority</label>
+          <select id="todoPriority" class="form-input">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="cancel-btn" onclick="closeTodoDialog()">Cancel</button>
+          <button type="submit" class="save-btn">Save To-Do</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
